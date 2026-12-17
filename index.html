@@ -18,7 +18,10 @@
      WHERE THE VISITOR CAME FROM goes along too (2026-10-31), as ?ref=, which the counter reads as the referrer: the forward
      makes this address the new page's document.referrer, so a click on the old Google listing or on a Printables link
      would otherwise count as a visit from here. Google gets the name the counter's rows give it; any other host goes as
-     it is, which is how those rows read. Only the host: never a path. The address's own ?ref= wins. -->
+     it is, which is how those rows read. Only the host: never a path. The address's own ?ref= wins.
+     A LISTING'S utm_source GOES TOO (2026-12-17), with utm_medium and utm_campaign: the Thangs and Cults descriptions link
+     here as ?utm_source=thangs, and the forward kept only ?from=, so the merged planner never saw the listing and the
+     Parts list opened on Printables (Joey's phone, 2026-12-17). The merged planner reads utm_source as it reads ?from=. -->
 <script>
 (function () {
   function cameFrom(referrer) {
@@ -30,7 +33,7 @@
   function forward(loc, storage, referrer) {
     var q = new URLSearchParams(loc.search), dest = new URL('https://planner.modulith.systems/');
     dest.searchParams.set('ws', 'build');
-    ['build', 'ref', 'from'].forEach(function (k) { if (q.get(k)) dest.searchParams.set(k, q.get(k)); });
+    ['build', 'ref', 'from', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) dest.searchParams.set(k, q.get(k)); });
     var from = q.get('ref') ? '' : cameFrom(referrer);
     if (from) dest.searchParams.set('ref', from);
     var hash = loc.hash || '';

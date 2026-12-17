@@ -29,6 +29,10 @@ test('what the address carries goes along: a kit, the site ref, a store listing,
   // ?from=<store>: the link printed in a listing's description; the merged planner counts it and seeds the store from it
   assert.equal(forward(loc('?from=makerworld', ''), mem(null)), 'https://planner.modulith.systems/?ws=build&from=makerworld');
   assert.equal(forward(loc('?from=thangs&build=185-tabletop-2w2h&ref=site', ''), mem(null)), 'https://planner.modulith.systems/?ws=build&build=185-tabletop-2w2h&ref=site&from=thangs');
+  // ?utm_source=<store>: the Thangs and Cults descriptions' links (2026-12-17); utm_medium and utm_campaign ride along
+  assert.equal(forward(loc('?utm_source=thangs', ''), mem(null)), 'https://planner.modulith.systems/?ws=build&utm_source=thangs');
+  assert.equal(forward(loc('?utm_source=cults3d&utm_medium=listing&utm_campaign=kit', ''), mem(null)), 'https://planner.modulith.systems/?ws=build&utm_source=cults3d&utm_medium=listing&utm_campaign=kit');
+  assert.equal(forward(loc('?utm_source=thangs', ''), mem(null), 'https://thangs.com/designer/Jerrari'), 'https://planner.modulith.systems/?ws=build&utm_source=thangs&ref=thangs.com', 'the referrer still goes as ?ref=');
   // anything else in the query stays behind (the old planner's own switches mean nothing there)
   assert.equal(forward(loc('?dev_viewer=http://localhost:9&theme=dark', ''), mem(null)), 'https://planner.modulith.systems/?ws=build');
 });
